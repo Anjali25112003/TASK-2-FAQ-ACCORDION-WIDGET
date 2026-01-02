@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MODERN FAQ</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #020e45, #8539d0);
+    min-height: 100vh;
+    padding: 30px;
+  }
+
+  .faq-box {
+    max-width: 650px;
+    margin: auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  }
+
+  h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  .question {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    color: #333;
+  }
+
+  .question:hover {
+    color: #667eea;
+  }
+
+  .icon {
+    font-size: 20px;
+    transition: transform 0.3s ease;
+  }
+
+  .answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    padding: 0 15px;
+    color: #555;
+  }
+
+  .faq-item.active .answer {
+    max-height: 200px;
+    padding-bottom: 15px;
+  }
+
+  .faq-item.active .icon {
+    transform: rotate(45deg); /* + becomes × */
+  }
+
+  @media (max-width: 600px) {
+    .faq-box {
+      padding: 18px;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="faq-box">
+  <h2>Frequently Asked Questions</h2>
+
+  <div class="faq-item">
+    <button class="question">
+      What is this website?
+      <span class="icon">+</span>
+    </button>
+    <div class="answer">
+      <p>This website helps users learn concepts in a simple and effective way.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="question">
+      Is it free to use?
+      <span class="icon">+</span>
+    </button>
+    <div class="answer">
+      <p>Yes, this platform is completely free for learning purposes.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="question">
+      How can I contact support?
+      <span class="icon">+</span>
+    </button>
+    <div class="answer">
+      <p>You can contact us through email or social media platforms.</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const questions = document.querySelectorAll(".question");
+
+  questions.forEach(q => {
+    q.addEventListener("click", () => {
+      q.parentElement.classList.toggle("active");
+    });
+  });
+</script>
+
+</body>
+</html>
